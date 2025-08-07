@@ -1,0 +1,272 @@
+/* Jerarquía Componente react-dropdown-tree-select
+ div.react-dropdown-tree-select
+  div.dropdown
+    a.dropdown-trigger
+      span
+    ul.tag-list
+      li.tag-item
+        input
+    div.dropdown-content
+      ul.root
+        li.node.tree
+          i.toggle.collapsed
+          label
+            input.checkbox-item
+              span.node-label */
+
+/*--------------------
+  ESTILOS GENERALES REACT-DROPDOWN-TREE-SELECT THEME DARK
+--------------------*/
+.custom-dropdown .dropdown-content {
+  max-height: calc(100vh - 140px); /* Altura máxima igual a 100vh menos 70px */
+  height: 100%;
+  margin-bottom: 10px;
+  overflow: auto;
+}
+
+.tree-select-dark > div.dropdown ul.tag-list {
+  /*background-color: var(--background-default);*/
+}
+.tree-select-dark > div.dropdown {
+}
+.tree-select-dark > a.dropdown-trigger {
+  background-color: #2a3241;
+}
+
+.tree-select-dark .tag-list .tag-item .tag {
+  background-color: #2a3241;
+  border-radius: 5px;
+}
+
+.tree-select-dark div.dropdown-content {
+  background: #2a3241 !important;
+}
+.tree-select-dark .search {
+  background: #2a3241;
+  color: #8b8b8b;
+  /*border: 1px solid #8b8b8b !important;*/
+}
+.tree-select-dark ul.root {
+  background-color: #2a3241;
+}
+.tree-select-dark li.node.tree {
+  background-color: #2a3241;
+}
+.tree-select-dark i.toggle.collapsed {
+  background-color: #2a3241;
+}
+.tree-select-dark label {
+  background-color: transparent;
+}
+.tree-select-dark input.checkbox-item {
+  background-color: #2a3241;
+}
+
+.tree-select-dark li.node.tree:hover {
+  background-color: rgba(224, 224, 224, 0.09);
+  cursor: pointer;
+}
+
+.tree-select-dark li.node:hover {
+  background-color: rgba(224, 224, 224, 0.09);
+  cursor: pointer;
+}
+
+.node-label {
+  background-color: transparent;
+}
+
+.tree-select-dark span.node-label {
+  background-color: transparent;
+}
+.tree-select-dark .node.focused {
+  background: #323b4b !important;
+}
+
+/*--------------------
+  ESTILOS GENERALES REACT-DROPDOWN-TREE-SELECT
+--------------------*/
+.react-dropdown-tree-select {
+  display: flex;
+  justify-content: center;
+}
+
+.react-dropdown-tree-select .dropdown .dropdown-trigger.arrow {
+  border-radius: 5px;
+  display: none;
+}
+
+.dropdown-content {
+  width: 70rem !important;
+  border-radius: 5px;
+}
+
+@media (max-width: 1390px) {
+  .react-dropdown-tree-select {
+    width: 100% !important;
+  }
+  .dropdown-content {
+    width: 50rem !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .react-dropdown-tree-select {
+    width: 100% !important;
+  }
+  .dropdown-content {
+    width: 40rem !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .react-dropdown-tree-select {
+    width: 100% !important;
+  }
+  .dropdown-content {
+    width: 35rem !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .react-dropdown-tree-select {
+    width: 100% !important;
+  }
+  .dropdown-content {
+    width: 25rem !important;
+  }
+}
+
+@media (max-width: 415px) {
+  .react-dropdown-tree-select {
+    width: 100% !important;
+  }
+  .dropdown-content {
+    width: 23rem !important;
+  }
+  .react-dropdown-tree-select {
+    display: flex;
+  }
+}
+
+.react-dropdown-tree-select .dropdown .dropdown-content {
+  position: relative !important;
+  padding: 4px;
+  /*z-index: 1;*/
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.15);
+}
+.react-dropdown-tree-select .dropdown .dropdown-trigger.arrow.top:after {
+  content: '\25B2';
+  vertical-align: middle;
+  z-index: auto;
+  bottom: 1.8rem;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+}
+
+.dropdown-content .search {
+  padding: 1rem;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+.react-dropdown-tree-select .dropdown .dropdown-content .search {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+}
+
+.react-dropdown-tree-select .checkbox-item {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: 0;
+  vertical-align: middle;
+}
+
+.react-dropdown-tree-select .checkbox-item:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #aaa;
+  transition: all 0.3s ease-in-out;
+}
+
+.react-dropdown-tree-select .checkbox-item:checked:before {
+  height: 50%;
+  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  border-top-style: none;
+  border-right-style: none;
+  border-color: #2196f3;
+}
+
+.react-dropdown-tree-select .toggle {
+  font-size: 19px;
+  white-space: pre;
+  margin-right: 4px;
+}
+
+.react-dropdown-tree-select .toggle.collapsed::after {
+  cursor: pointer;
+  content: '\003e';
+  vertical-align: middle;
+  font-style: normal;
+}
+
+.react-dropdown-tree-select .toggle.expanded::after {
+  cursor: pointer;
+  content: '\2335';
+  vertical-align: inherit;
+}
+
+.react-dropdown-tree-select .toggle:focus {
+  outline: none;
+}
+
+li.node.tree:hover {
+  background-color: rgba(101, 101, 101, 0.09);
+  cursor: pointer;
+}
+
+.node:hover {
+  background-color: rgba(101, 101, 101, 0.09);
+  cursor: pointer;
+}
+
+.node-label {
+  background-color: transparent;
+}
+
+.tag-remove {
+  font-size: 20px;
+}
+
+.cargo {
+  left: 0;
+  margin-left: calc(25px * 2);
+  white-space: pre-wrap;
+  width: auto;
+  height: auto;
+  color: grey;
+}
+
+.no-matches {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  margin: 15px;
+}

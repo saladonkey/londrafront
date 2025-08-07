@@ -1,0 +1,13 @@
+module.exports = {
+  apps: [
+    {
+      name: 'correspondencia-frontend',
+      script: 'npm',
+      args:"start",
+      instances: 1,
+      env: {
+        NEXT_PUBLIC_APP_ENV: 'production',
+      },
+    },
+  ],
+}

@@ -1,0 +1,66 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# local env files
+/.env*
+!/.env.sample
+
+# vercel
+.vercel
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# vs code
+.vscode/*
+/.lh
+/.history
+/remote-debug-profile*
+
+# typescript
+*.tsbuildinfo
+# next-env.d.ts
+
+# testing e2e
+/test-results/
+/playwright-report/
+/playwright/.cache/
+test/e2e/playwright/config/.env
+
+# otros
+ecosystem.config.js
+ckeditor/node_modules
+
+# archivos temporales
+/temp
+/tmp
+
+# Para el visor PDF
+/public/pdf.worker.min.mjs
