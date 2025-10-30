@@ -11,6 +11,7 @@ import {
   AccordionDetails,
   Box,
   Grid,
+  Skeleton,
   Typography,
   useMediaQuery,
   useTheme,
@@ -52,6 +53,8 @@ import { obtenerFecha } from '@/utils/fechas'
 
 export default function Page() {
   const { usuario, rolUsuario } = useAuth()
+  const [isMounted, setIsMounted] = useState(false)
+
   const {
     inicializarQueryParams,
     limite,
@@ -91,6 +94,10 @@ export default function Page() {
   const [ordenCriteriosEntidades, setOrdenCriteriosEntidades] = useState<
     Array<CriterioOrdenType>
   >([])
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   useEffect(() => {
     const init = () => {
@@ -443,6 +450,24 @@ export default function Page() {
     return acciones
   }
 
+  const skeletonPanelPrincipal = () => {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          width: '100%',
+          gap: 2,
+          p: 2,
+        }}
+      >
+        <Skeleton variant="rectangular" height={'10%'} width={'100%'} />
+        <Skeleton variant="rectangular" height={'90%'} width={'100%'} />
+      </Box>
+    )
+  }
+
   const renderTituloTabla = () => {
     return (
       <TituloTabla
@@ -712,6 +737,10 @@ export default function Page() {
         />
       </Box>
     )
+  }
+
+  if (!isMounted || !rolUsuario) {
+    return skeletonPanelPrincipal()
   }
 
   return (
