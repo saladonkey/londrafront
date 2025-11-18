@@ -35,10 +35,11 @@ export const PortalPiePagina = ({ data, theme }: Props) => {
             key={`logo-pie-pagina-${index}`}
             sx={{
               minWidth: { xs: '150px', md: '200px' },
-              minHeight: { xs: '50px', md: '70px' },
+              minHeight: { xs: '60px', sm: '90px', md: '130px' },
               position: 'relative',
               display: 'flex',
               flex: 1,
+              transform: index === 0 ? 'scale(0.65)' : 'scale(1)',
             }}
           >
             <Image
@@ -47,7 +48,9 @@ export const PortalPiePagina = ({ data, theme }: Props) => {
               fill
               priority
               quality={100}
-              style={{ objectFit: 'contain' }}
+              style={{
+                objectFit: 'contain',
+              }}
             />
           </Box>
         ))}

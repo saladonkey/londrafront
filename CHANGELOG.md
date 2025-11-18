@@ -2,6 +2,16 @@
 
 Todas las modificaciones relevantes de este proyecto se documentarán en este archivo.
 
+## [1.1.1] - 2025-11-17
+### Cambiado
+- Actualización de dependencias
+  - axios 1.13.2
+  - casbin 5.41.0
+  - apexcharts 1.8.0
+
+### Corregido
+- Fuente de imágenes en Dockerfile
+
 ## [1.1.0] - 2025-10-28
 ### Cambiado
 - Actualización de dependencias
@@ -45,3 +55,4 @@ Todas las modificaciones relevantes de este proyecto se documentarán en este ar
 
 [1.0.0]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-frontend/-/releases/1.0.0
 [1.1.0]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-frontend/-/releases/1.1.0
+[1.1.1]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-frontend/-/releases/1.1.1

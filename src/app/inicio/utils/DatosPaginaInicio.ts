@@ -275,7 +275,7 @@ export const obtenerDatosPaginaInicio = (): PortalInicioType => {
     },
     {
       titulo: 'Presidencia',
-      imagenSrc: `${Constantes.sitePath}/logos/logo-min-presidencia.jpeg`,
+      imagenSrc: `${Constantes.sitePath}/logos/logo-min-presidencia.svg`,
     },
   ]
 

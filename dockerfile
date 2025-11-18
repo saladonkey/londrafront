@@ -1,19 +1,17 @@
-FROM hub.agcs.agetic.gob.bo/dockerhub-proxy/library/node:22 AS build
+FROM node:22 AS build
 WORKDIR /home/node/app
 
 COPY package*.json ./
 
-RUN npm set registry https://registry.agcs.agetic.gob.bo/ && \
-    npm set strict-ssl false && \
-    npm ci --progress=false --no-audit --ignore-scripts --legacy-peer-deps
+RUN npm ci --progress=false --no-audit --ignore-scripts --legacy-peer-deps
 
 COPY . .
 
-RUN node --run build
+RUN npm run build
 
-FROM hub.agcs.agetic.gob.bo/dockerhub-proxy/library/node:22 AS release
+FROM node:22 AS app
 WORKDIR /home/node/app
-RUN chown -R node:node /home/node/app
+
 RUN npm i sharp@0.34.1 --legacy-peer-deps
 
 ENV TZ=America/La_Paz
@@ -36,9 +34,8 @@ ENV CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA} \
     CI_COMMIT_MESSAGE=${CI_COMMIT_MESSAGE} \
     CI_COMMIT_REF_NAME=${CI_COMMIT_REF_NAME}
 
-FROM release AS app
+RUN chown -R node:node /home/node/app
 USER node
-CMD  ["sh", "-c",  "node server.js"]
 EXPOSE 3000
 
-
+CMD ["node", "server.js"]
